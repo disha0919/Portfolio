@@ -1,45 +1,36 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import { StyleSheet, Text, ScrollView, View } from 'react-native'
+import React from 'react'
+import ImageContainer from './src/components/ImageContainer'
+import { SafeAreaView } from 'react-native-safe-area-context'
+import LinearGradient from 'react-native-linear-gradient'
+import Objective from './src/components/Objective'
+import KeySkill from './src/components/KeySkill'
+import SocialLinks from './src/components/SocialLinks'
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
-
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
-
+ function App() {
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
-  );
-}
+    <LinearGradient 
+      colors={['#d64f4fff', '#030710ff', '#192f6a']} 
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+      style={styles.bodyContainer}>
+      
+      <SafeAreaView style={{ flex: 1 }}>
+        <ScrollView>
+          <ImageContainer />
+          <Objective/>
+          <KeySkill/>
+          <SocialLinks/>        </ScrollView>
+      </SafeAreaView>
 
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
+    </LinearGradient>
+  )
 }
 
 const styles = StyleSheet.create({
-  container: {
+  bodyContainer: {
     flex: 1,
   },
-});
+})
 
 export default App;
